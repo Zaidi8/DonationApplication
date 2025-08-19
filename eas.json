@@ -1,0 +1,65 @@
+{
+    "cli": {
+      "version": ">= 16.9.0"
+    },
+    "build": {
+      "base": {
+        "node": "18.17.1",
+        "env": {
+          "APP_ENV": "common"
+        },
+        "android": {
+          "image": "default",
+          "env": {}
+        },
+        "ios": {
+          "image": "latest",
+          "env": {}
+        }
+      },
+      "development": {
+        "extends": "base",
+        "developmentClient": true,
+        "distribution": "internal",
+        "channel": "development",
+        "env": {
+          "APP_ENV": "development"
+        },
+        "android": {
+          "buildType": "apk"
+        },
+        "ios": {
+          "simulator": true
+        }
+      },
+      "preview": {
+        "extends": "production",
+        "distribution": "internal",
+        "channel": "preview",
+        "env": {
+          "APP_ENV": "preview"
+        },
+        "android": {
+          "buildType": "apk"
+        },
+        "ios": {
+          "simulator": true
+        }
+      },
+      "production": {
+        "extends": "base",
+        "distribution": "store",
+        "channel": "production",
+        "env": {
+          "APP_ENV": "production"
+        },
+        "android": {
+          "buildType": "app-bundle"
+        },
+        "ios": {
+          "simulator": false
+        }
+      }
+    }
+  }
+  
